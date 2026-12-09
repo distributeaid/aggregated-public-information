@@ -11,84 +11,40 @@
     "draftAndPublish": false
   },
   "attributes": {
-    "cargo": {
-      "type": "relation",
-      "relation": "oneToMany",
-      "target": "api::reporting.cargo",
-      "mappedBy": "shipment"
-    },
-    "carrierId": {
-      "type": "string"
-    },
-    "carbonOffsetPaid": {
-      "type": "boolean"
-    },
-    "co2TonsGenerated": {
-      "type": "decimal"
-    },
-    "carbonOffsetCost": {
-      "type": "decimal"
-    },
-    "type": {
-      "type": "enumeration",
-      "enum": [
-        "Regular Route",
-        "Ad Hoc",
-        "Aid Swap/Local Transfer",
-        "In-Kind Donation",
-        "Procurement",
-        "First Mile",
-        "Last Mile",
-        "Other"
-      ]
-    },
-    "sendingCountry": {
-      "type": "relation",
-      "relation": "oneToOne",
-      "target": "api::geo.country"
-    },
-    "receivingCountry": {
-      "type": "relation",
-      "relation": "oneToOne",
-      "target": "api::geo.country"
-    },
-    "number": {
+    "salesforceShipmentId": {
       "type": "string",
       "required": true,
       "unique": true
     },
-    "project": {
-      "type": "enumeration",
-      "enum": [
-        "Covid 19",
-        "Disaster Relief",
-        "Moria Fire",
-        "Refugee Aid - Europe",
-        "Refugee Aid - Lebanon",
-        "Economic Development - Lebanon",
-        "Social Enterprise Support",
-        "Ukraine",
-        "Us Arr",
-        "Disaster Relief - Usa",
-        "Refugee Aid - Usa",
-        "Gaza Response",
-        "Other"
-      ]
+    "name": {
+      "type": "string"
     },
-    "importer": {
+    "shipmentStatus": {
+      "type": "string"
+    },
+    "deliveryDate": {
+      "type": "date"
+    },
+    "sendingCountry": {
+      "type": "string"
+    },
+    "receivingCountry": {
+      "type": "string"
+    },
+    "receivingRegion": {
+      "type": "string"
+    },
+    "transferOnly": {
+      "type": "boolean"
+    },
+    "assistanceOnly": {
+      "type": "boolean"
+    },
+    "lineItems": {
       "type": "relation",
-      "relation": "oneToOne",
-      "target": "api::group.group"
-    },
-    "exporter": {
-      "type": "relation",
-      "relation": "oneToOne",
-      "target": "api::group.group"
-    },
-    "daRoles": {
-      "type": "component",
-      "repeatable": false,
-      "component": "reporting.shipment-roles"
+      "relation": "oneToMany",
+      "target": "api::reporting.line-item",
+      "mappedBy": "shipment"
     }
   }
 }
