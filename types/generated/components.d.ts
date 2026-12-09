@@ -142,60 +142,6 @@ export interface RecruitingSection extends Struct.ComponentSchema {
   };
 }
 
-export interface ReportingShipmentRoles extends Struct.ComponentSchema {
-  collectionName: "components_reporting_shipment_roles";
-  info: {
-    displayName: "Shipment Roles";
-    icon: "check";
-  };
-  attributes: {
-    aidMatching: Schema.Attribute.Boolean &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<false>;
-    customsExport: Schema.Attribute.Boolean &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<false>;
-    customsImport: Schema.Attribute.Boolean &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<false>;
-    customsTransit: Schema.Attribute.Boolean &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<false>;
-    firstMileStorageCommercial: Schema.Attribute.Boolean &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<false>;
-    firstMileStorageCommunity: Schema.Attribute.Boolean &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<false>;
-    firstMileTransportation: Schema.Attribute.Boolean &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<false>;
-    lastMileStorageCommercial: Schema.Attribute.Boolean &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<false>;
-    lastMileStorageCommunity: Schema.Attribute.Boolean &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<false>;
-    lastMileTransportation: Schema.Attribute.Boolean &
-      Schema.Attribute.DefaultTo<false>;
-    mainLegTransportation: Schema.Attribute.Boolean &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<false>;
-    needsAssessment: Schema.Attribute.Boolean &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<false>;
-    sourcingCommunityCollection: Schema.Attribute.Boolean &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<false>;
-    sourcingInKindDonations: Schema.Attribute.Boolean &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<false>;
-    sourcingProcurement: Schema.Attribute.Boolean &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<false>;
-  };
-}
-
 export interface ResponseCallToAction extends Struct.ComponentSchema {
   collectionName: "components_response_call_to_actions";
   info: {
@@ -372,7 +318,6 @@ declare module "@strapi/strapi" {
       "product.weight": ProductWeight;
       "recruiting.role-detail": RecruitingRoleDetail;
       "recruiting.section": RecruitingSection;
-      "reporting.shipment-roles": ReportingShipmentRoles;
       "response.call-to-action": ResponseCallToAction;
       "response.detail": ResponseDetail;
       "response.donate-cta-button": ResponseDonateCtaButton;

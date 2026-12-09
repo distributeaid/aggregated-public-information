@@ -1,0 +1,59 @@
+{
+  "kind": "collectionType",
+  "collectionName": "line_items",
+  "info": {
+    "singularName": "line-item",
+    "pluralName": "line-items",
+    "displayName": "Reporting.LineItem",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "salesforceLineItemId": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "shipment": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::reporting.shipment",
+      "inversedBy": "lineItems"
+    },
+    "lineItemName": {
+      "type": "string"
+    },
+    "lineItemStatus": {
+      "type": "string"
+    },
+    "responseName": {
+      "type": "string"
+    },
+    "reportingCategoryName": {
+      "type": "string"
+    },
+    "needsClass": {
+      "type": "string"
+    },
+    "needsType": {
+      "type": "string"
+    },
+    "reportedItemCount": {
+      "type": "integer"
+    },
+    "reportedWeightKg": {
+      "type": "decimal"
+    },
+    "lifetimeImpact": {
+      "type": "decimal"
+    },
+    "usdAdjustedReporting": {
+      "type": "decimal"
+    },
+    "usdUnadjustedReporting": {
+      "type": "decimal"
+    }
+  }
+}

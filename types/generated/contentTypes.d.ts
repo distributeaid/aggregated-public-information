@@ -960,65 +960,46 @@ export interface ApiRecruitingRole extends Struct.CollectionTypeSchema {
   };
 }
 
-export interface ApiReportingCargo extends Struct.CollectionTypeSchema {
-  collectionName: "cargos";
+export interface ApiReportingLineItem extends Struct.CollectionTypeSchema {
+  collectionName: "line_items";
   info: {
-    displayName: "Reporting.Cargo";
-    pluralName: "cargos";
-    singularName: "cargo";
+    description: "";
+    displayName: "Reporting.LineItem";
+    pluralName: "line-items";
+    singularName: "line-item";
   };
   options: {
     draftAndPublish: false;
   };
   attributes: {
-    countryGDPContextCostOverride: Schema.Attribute.Relation<
-      "oneToOne",
-      "api::geo.country"
-    >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
       Schema.Attribute.Private;
-    item: Schema.Attribute.Relation<"oneToOne", "api::product.item">;
-    itemCount: Schema.Attribute.Integer;
+    lifetimeImpact: Schema.Attribute.Decimal;
+    lineItemName: Schema.Attribute.String;
+    lineItemStatus: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       "oneToMany",
-      "api::reporting.cargo"
+      "api::reporting.line-item"
     > &
       Schema.Attribute.Private;
-    normalizedValuePerItem: Schema.Attribute.Decimal;
-    packageCount: Schema.Attribute.Integer;
-    packageUnit: Schema.Attribute.Enumeration<
-      [
-        "Bag",
-        "Medium Bag",
-        "Large Bag",
-        "Box",
-        "Banana Box",
-        "Pallet",
-        "Euro Pallet",
-        "Item",
-        "Single Item",
-      ]
-    >;
+    needsClass: Schema.Attribute.String;
+    needsType: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
-    receiver: Schema.Attribute.Relation<"oneToOne", "api::group.group">;
-    receivingCountry: Schema.Attribute.Relation<"oneToOne", "api::geo.country">;
-    sender: Schema.Attribute.Relation<"oneToOne", "api::group.group">;
-    sendingCountry: Schema.Attribute.Relation<"oneToOne", "api::geo.country">;
+    reportedItemCount: Schema.Attribute.Integer;
+    reportedWeightKg: Schema.Attribute.Decimal;
+    reportingCategoryName: Schema.Attribute.String;
+    responseName: Schema.Attribute.String;
+    salesforceLineItemId: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Unique;
     shipment: Schema.Attribute.Relation<"manyToOne", "api::reporting.shipment">;
-    totalNeedsMet: Schema.Attribute.Decimal;
-    totalNormalizedValue: Schema.Attribute.Decimal;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
       Schema.Attribute.Private;
-    used: Schema.Attribute.Boolean;
-    valueInReceivingCountry: Schema.Attribute.Decimal;
-    valueInSendingCountry: Schema.Attribute.Decimal;
-    valueOverride: Schema.Attribute.Boolean;
-    valueOverrideCurrency: Schema.Attribute.Enumeration<
-      ["USD", "GBP", "EUR", "LBP", "LTL", "RSD", "BAM"]
-    >;
+    usdAdjustedReporting: Schema.Attribute.Decimal;
+    usdUnadjustedReporting: Schema.Attribute.Decimal;
   };
 }
 
@@ -1096,58 +1077,31 @@ export interface ApiReportingShipment extends Struct.CollectionTypeSchema {
     draftAndPublish: false;
   };
   attributes: {
-    carbonOffsetCost: Schema.Attribute.Decimal;
-    carbonOffsetPaid: Schema.Attribute.Boolean;
-    cargo: Schema.Attribute.Relation<"oneToMany", "api::reporting.cargo">;
-    carrierId: Schema.Attribute.String;
-    co2TonsGenerated: Schema.Attribute.Decimal;
+    assistanceOnly: Schema.Attribute.Boolean;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
       Schema.Attribute.Private;
-    daRoles: Schema.Attribute.Component<"reporting.shipment-roles", false>;
-    exporter: Schema.Attribute.Relation<"oneToOne", "api::group.group">;
-    importer: Schema.Attribute.Relation<"oneToOne", "api::group.group">;
+    deliveryDate: Schema.Attribute.Date;
+    lineItems: Schema.Attribute.Relation<
+      "oneToMany",
+      "api::reporting.line-item"
+    >;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       "oneToMany",
       "api::reporting.shipment"
     > &
       Schema.Attribute.Private;
-    number: Schema.Attribute.String &
+    name: Schema.Attribute.String;
+    publishedAt: Schema.Attribute.DateTime;
+    receivingCountry: Schema.Attribute.String;
+    receivingRegion: Schema.Attribute.String;
+    salesforceShipmentId: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.Unique;
-    project: Schema.Attribute.Enumeration<
-      [
-        "Covid 19",
-        "Disaster Relief",
-        "Moria Fire",
-        "Refugee Aid - Europe",
-        "Refugee Aid - Lebanon",
-        "Economic Development - Lebanon",
-        "Social Enterprise Support",
-        "Ukraine",
-        "Us Arr",
-        "Disaster Relief - Usa",
-        "Refugee Aid - Usa",
-        "Gaza Response",
-        "Other",
-      ]
-    >;
-    publishedAt: Schema.Attribute.DateTime;
-    receivingCountry: Schema.Attribute.Relation<"oneToOne", "api::geo.country">;
-    sendingCountry: Schema.Attribute.Relation<"oneToOne", "api::geo.country">;
-    type: Schema.Attribute.Enumeration<
-      [
-        "Regular Route",
-        "Ad Hoc",
-        "Aid Swap/Local Transfer",
-        "In-Kind Donation",
-        "Procurement",
-        "First Mile",
-        "Last Mile",
-        "Other",
-      ]
-    >;
+    sendingCountry: Schema.Attribute.String;
+    shipmentStatus: Schema.Attribute.String;
+    transferOnly: Schema.Attribute.Boolean;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<"oneToOne", "admin::user"> &
       Schema.Attribute.Private;
@@ -1801,7 +1755,7 @@ declare module "@strapi/strapi" {
       "api::product.category": ApiProductCategory;
       "api::product.item": ApiProductItem;
       "api::recruiting.role": ApiRecruitingRole;
-      "api::reporting.cargo": ApiReportingCargo;
+      "api::reporting.line-item": ApiReportingLineItem;
       "api::reporting.movement": ApiReportingMovement;
       "api::reporting.shipment": ApiReportingShipment;
       "api::response.fundraiser": ApiResponseFundraiser;

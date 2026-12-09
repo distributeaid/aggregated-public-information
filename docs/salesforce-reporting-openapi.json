@@ -1,0 +1,602 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "Distribute Aid Strapi Reporting API (Salesforce Sync)",
+    "version": "1.0.0",
+    "description": "Salesforce External Services compatible OpenAPI 3.0.1 specification for Reporting.Shipment (/shipments) and Reporting.LineItem (/line-items) in Strapi 5."
+  },
+  "servers": [
+    {
+      "url": "/api",
+      "description": "Strapi REST API base path (set host in Salesforce Named Credential)"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/shipments": {
+      "get": {
+        "operationId": "listShipments",
+        "summary": "Find shipments (optionally filtered by salesforceShipmentId)",
+        "parameters": [
+          {
+            "name": "filters[salesforceShipmentId][$eq]",
+            "in": "query",
+            "required": false,
+            "description": "Filter by exact Salesforce Shipment__c.Id to look up an existing Strapi documentId before upsert.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of matching shipments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShipmentListResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createShipment",
+        "summary": "Create a shipment",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShipmentCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Created shipment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShipmentResponse"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created shipment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShipmentResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/shipments/{documentId}": {
+      "get": {
+        "operationId": "getShipment",
+        "summary": "Get a shipment by Strapi documentId",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Shipment record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShipmentResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "updateShipment",
+        "summary": "Update a shipment by Strapi documentId",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShipmentUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated shipment",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShipmentResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteShipment",
+        "summary": "Delete a shipment by Strapi documentId",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted shipment"
+          }
+        }
+      }
+    },
+    "/line-items": {
+      "get": {
+        "operationId": "listLineItems",
+        "summary": "Find line items (optionally filtered by salesforceLineItemId)",
+        "parameters": [
+          {
+            "name": "filters[salesforceLineItemId][$eq]",
+            "in": "query",
+            "required": false,
+            "description": "Filter by exact Salesforce Line_Item__c.Id to look up an existing Strapi documentId before upsert.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of matching line items",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LineItemListResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createLineItem",
+        "summary": "Create a line item",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LineItemCreateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Created line item",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LineItemResponse"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Created line item",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LineItemResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/line-items/{documentId}": {
+      "get": {
+        "operationId": "getLineItem",
+        "summary": "Get a line item by Strapi documentId",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Line item record",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LineItemResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "updateLineItem",
+        "summary": "Update a line item by Strapi documentId",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LineItemUpdateRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated line item",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LineItemResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteLineItem",
+        "summary": "Delete a line item by Strapi documentId",
+        "parameters": [
+          {
+            "name": "documentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Deleted line item"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    },
+    "schemas": {
+      "Pagination": {
+        "type": "object",
+        "properties": {
+          "page": { "type": "integer" },
+          "pageSize": { "type": "integer" },
+          "pageCount": { "type": "integer" },
+          "total": { "type": "integer" }
+        }
+      },
+      "Meta": {
+        "type": "object",
+        "properties": {
+          "pagination": { "$ref": "#/components/schemas/Pagination" }
+        }
+      },
+      "ShipmentInput": {
+        "type": "object",
+        "required": ["salesforceShipmentId"],
+        "properties": {
+          "salesforceShipmentId": {
+            "type": "string",
+            "description": "Salesforce Shipment__c.Id"
+          },
+          "name": {
+            "type": "string",
+            "nullable": true,
+            "description": "Salesforce Shipment__c.Name"
+          },
+          "shipmentStatus": {
+            "type": "string",
+            "nullable": true,
+            "description": "Salesforce Shipment__c.Status__c"
+          },
+          "deliveryDate": {
+            "type": "string",
+            "format": "date",
+            "nullable": true,
+            "description": "Salesforce Shipment__c.Drop_off_date__c (YYYY-MM-DD)"
+          },
+          "sendingCountry": {
+            "type": "string",
+            "nullable": true,
+            "description": "Salesforce Shipment__c.Country_From__r.Name"
+          },
+          "receivingCountry": {
+            "type": "string",
+            "nullable": true,
+            "description": "Salesforce Shipment__c.Country_To__r.Name"
+          },
+          "receivingRegion": {
+            "type": "string",
+            "nullable": true,
+            "description": "Salesforce Shipment__c.Region__r.Name"
+          },
+          "transferOnly": {
+            "type": "boolean",
+            "nullable": true,
+            "description": "Salesforce Shipment__c.Transfer_Only__c"
+          },
+          "assistanceOnly": {
+            "type": "boolean",
+            "nullable": true,
+            "description": "Salesforce Shipment__c.Assistance_Only__c"
+          }
+        }
+      },
+      "ShipmentUpdateInput": {
+        "type": "object",
+        "properties": {
+          "salesforceShipmentId": { "type": "string" },
+          "name": { "type": "string", "nullable": true },
+          "shipmentStatus": { "type": "string", "nullable": true },
+          "deliveryDate": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "sendingCountry": { "type": "string", "nullable": true },
+          "receivingCountry": { "type": "string", "nullable": true },
+          "receivingRegion": { "type": "string", "nullable": true },
+          "transferOnly": { "type": "boolean", "nullable": true },
+          "assistanceOnly": { "type": "boolean", "nullable": true }
+        }
+      },
+      "ShipmentCreateRequest": {
+        "type": "object",
+        "required": ["data"],
+        "properties": {
+          "data": { "$ref": "#/components/schemas/ShipmentInput" }
+        }
+      },
+      "ShipmentUpdateRequest": {
+        "type": "object",
+        "required": ["data"],
+        "properties": {
+          "data": { "$ref": "#/components/schemas/ShipmentUpdateInput" }
+        }
+      },
+      "ShipmentRecord": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "documentId": { "type": "string" },
+          "salesforceShipmentId": { "type": "string" },
+          "name": { "type": "string", "nullable": true },
+          "shipmentStatus": { "type": "string", "nullable": true },
+          "deliveryDate": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "sendingCountry": { "type": "string", "nullable": true },
+          "receivingCountry": { "type": "string", "nullable": true },
+          "receivingRegion": { "type": "string", "nullable": true },
+          "transferOnly": { "type": "boolean", "nullable": true },
+          "assistanceOnly": { "type": "boolean", "nullable": true },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "updatedAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "ShipmentResponse": {
+        "type": "object",
+        "properties": {
+          "data": { "$ref": "#/components/schemas/ShipmentRecord" }
+        }
+      },
+      "ShipmentListResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/ShipmentRecord" }
+          },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        }
+      },
+      "LineItemInput": {
+        "type": "object",
+        "required": ["salesforceLineItemId"],
+        "properties": {
+          "salesforceLineItemId": {
+            "type": "string",
+            "description": "Salesforce Line_Item__c.Id"
+          },
+          "shipment": {
+            "type": "string",
+            "nullable": true,
+            "description": "Strapi documentId of the parent Reporting.Shipment"
+          },
+          "lineItemName": {
+            "type": "string",
+            "nullable": true,
+            "description": "Salesforce Line_Item__c.Name"
+          },
+          "lineItemStatus": {
+            "type": "string",
+            "nullable": true,
+            "description": "Salesforce Line_Item__c.Status__c"
+          },
+          "responseName": {
+            "type": "string",
+            "nullable": true,
+            "description": "Salesforce Line_Item__c.Response__r.Name"
+          },
+          "reportingCategoryName": {
+            "type": "string",
+            "nullable": true,
+            "description": "Salesforce Line_Item__c.Reporting_Category__r.Name"
+          },
+          "needsClass": {
+            "type": "string",
+            "nullable": true,
+            "description": "Salesforce Line_Item__c.Needs_Class__c"
+          },
+          "needsType": {
+            "type": "string",
+            "nullable": true,
+            "description": "Salesforce Line_Item__c.Needs_Type__c"
+          },
+          "reportedItemCount": {
+            "type": "integer",
+            "nullable": true,
+            "description": "Salesforce Line_Item__c.Items_for_Reporting__c"
+          },
+          "reportedWeightKg": {
+            "type": "number",
+            "nullable": true,
+            "description": "Salesforce Line_Item__c.Weight_kg_for_Reporting__c"
+          },
+          "lifetimeImpact": {
+            "type": "number",
+            "nullable": true,
+            "description": "Salesforce Line_Item__c.Lifetime_Impact__c"
+          },
+          "usdAdjustedReporting": {
+            "type": "number",
+            "nullable": true,
+            "description": "Salesforce Line_Item__c.USD_Adjusted_Reporting__c"
+          },
+          "usdUnadjustedReporting": {
+            "type": "number",
+            "nullable": true,
+            "description": "Salesforce Line_Item__c.USD_Unadjusted_Reporting__c"
+          }
+        }
+      },
+      "LineItemUpdateInput": {
+        "type": "object",
+        "properties": {
+          "salesforceLineItemId": { "type": "string" },
+          "shipment": { "type": "string", "nullable": true },
+          "lineItemName": { "type": "string", "nullable": true },
+          "lineItemStatus": { "type": "string", "nullable": true },
+          "responseName": { "type": "string", "nullable": true },
+          "reportingCategoryName": { "type": "string", "nullable": true },
+          "needsClass": { "type": "string", "nullable": true },
+          "needsType": { "type": "string", "nullable": true },
+          "reportedItemCount": { "type": "integer", "nullable": true },
+          "reportedWeightKg": { "type": "number", "nullable": true },
+          "lifetimeImpact": { "type": "number", "nullable": true },
+          "usdAdjustedReporting": { "type": "number", "nullable": true },
+          "usdUnadjustedReporting": { "type": "number", "nullable": true }
+        }
+      },
+      "LineItemCreateRequest": {
+        "type": "object",
+        "required": ["data"],
+        "properties": {
+          "data": { "$ref": "#/components/schemas/LineItemInput" }
+        }
+      },
+      "LineItemUpdateRequest": {
+        "type": "object",
+        "required": ["data"],
+        "properties": {
+          "data": { "$ref": "#/components/schemas/LineItemUpdateInput" }
+        }
+      },
+      "LineItemRecord": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "documentId": { "type": "string" },
+          "salesforceLineItemId": { "type": "string" },
+          "lineItemName": { "type": "string", "nullable": true },
+          "lineItemStatus": { "type": "string", "nullable": true },
+          "responseName": { "type": "string", "nullable": true },
+          "reportingCategoryName": { "type": "string", "nullable": true },
+          "needsClass": { "type": "string", "nullable": true },
+          "needsType": { "type": "string", "nullable": true },
+          "reportedItemCount": { "type": "integer", "nullable": true },
+          "reportedWeightKg": { "type": "number", "nullable": true },
+          "lifetimeImpact": { "type": "number", "nullable": true },
+          "usdAdjustedReporting": { "type": "number", "nullable": true },
+          "usdUnadjustedReporting": { "type": "number", "nullable": true },
+          "createdAt": { "type": "string", "format": "date-time" },
+          "updatedAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "LineItemResponse": {
+        "type": "object",
+        "properties": {
+          "data": { "$ref": "#/components/schemas/LineItemRecord" }
+        }
+      },
+      "LineItemListResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/LineItemRecord" }
+          },
+          "meta": { "$ref": "#/components/schemas/Meta" }
+        }
+      }
+    }
+  }
+}

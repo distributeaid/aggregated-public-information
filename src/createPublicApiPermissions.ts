@@ -21,11 +21,6 @@ export async function createPublicApiPermissions(strapi: Core.Strapi) {
       category: ["find", "findOne", "create", "update", "delete"],
       item: ["find", "findOne", "create", "update", "delete"],
     },
-    reporting: {
-      cargo: ["find", "findOne", "create", "update", "delete"],
-      movement: ["find", "findOne", "create", "update", "delete"],
-      shipment: ["find", "findOne", "create", "update", "delete"],
-    },
     team: {
       member: ["find", "findOne", "create", "update", "delete"],
     },
